@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber: Room Design</title>
+<meta name="description" content="Build your room in 3D, furnish it, and see how it looks before you buy anything.">
+<meta property="og:title" content="Timber: Room Design">
+<meta property="og:description" content="Build your room in 3D, furnish it, and see how it looks before you buy anything.">
+<meta property="og:image" content="https://charlievdm.github.io/timber-website/images/room-bedroom.jpg">
+<meta name="theme-color" content="#17100c">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="images/icon.png" alt="" width="38" height="38">Timber</a>
+<nav><a href="support.html">Support</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Try the couch before you buy the couch</h1>
+<p>Timber makes a 3D copy of your room that you can walk around in. Move the bed, paint a wall, swap the rug, and see how it all looks before you spend anything.</p>
+<p class="soon">Coming soon to the App Store for iPhone</p>
+</div>
+<div class="phone"><img src="images/app-bedroom.jpg" width="720" height="1565" alt="A bedroom in Timber with a green bed, a patterned rug and wood floors"></div>
+</div></section>
+
+<section class="rooms"><div class="wrap">
+<h2>Every one of these is a photo taken in Timber</h2>
+<p>Point the camera in your 3D room and Timber works out how the light would really fall. Nothing here was photographed in real life.</p>
+<div class="stage">
+<img class="on" id="bedroom" src="images/room-bedroom.jpg" width="1100" height="500" alt="Bedroom with a walnut bed, green bedding and a black and white rug">
+<img id="living" src="images/room-living.jpg" width="1100" height="500" alt="Living room with a green sofa, a blue rug and sun on the floor">
+<img id="office" src="images/room-office.jpg" width="1100" height="500" alt="Home office with a green wall, a standing desk and a knitted pouf">
+</div>
+<div class="pick" role="group" aria-label="Choose a room">
+<button type="button" data-room="bedroom" aria-pressed="true">Bedroom</button>
+<button type="button" data-room="living" aria-pressed="false">Living room</button>
+<button type="button" data-room="office" aria-pressed="false">Office</button>
+</div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+<div class="row"><h2>Bring in your room</h2><p>Walk around with an iPhone that has LiDAR and Timber measures the walls, doors and windows. On any other iPhone, tap the corners of the floor or type in the sizes.</p></div>
+<div class="row"><h2>Fill it with things that fit</h2><p>Pick from almost 700 pieces, all at real sizes. Change the wall color, the floor, the curtains and the ceiling light too.</p></div>
+<ul class="shelf">
+<li><img src="images/big-furniture.jpg" width="450" height="316" alt="">Beds, sofas and big furniture</li>
+<li><img src="images/small-furniture.jpg" width="450" height="316" alt="">Chairs and small furniture</li>
+<li><img src="images/lighting.jpg" width="450" height="316" alt="">Lighting</li>
+<li><img src="images/rugs-textiles.jpg" width="450" height="316" alt="">Rugs and textiles</li>
+<li><img src="images/wall-decor.jpg" width="450" height="316" alt="">Wall decor</li>
+<li><img src="images/decor-accessories.jpg" width="450" height="316" alt="">Decor and accessories</li>
+</ul>
+</div></section>
+
+<section class="shai"><div class="wrap"><div class="panel">
+<img src="images/shai.webp" width="760" height="490" alt="Shai, a smiling beaver in round glasses">
+<h2>Stuck? Ask Shai</h2>
+<div>
+<p>Shai is the beaver who lives in Timber. Give him a style and a budget and he’ll furnish the whole room.</p>
+<p>Or just talk to him. Ask for more light in a corner, tell him to move the desk to the window, or have him rate what you’ve made.</p>
+</div>
+</div></div></section>
+
+<section class="price"><div class="wrap">
+<h2>$3.99 a month, or $19.99 a year</h2>
+<p>Timber needs a Timber Pro subscription, and both plans include everything. Prices are in US dollars and can differ in other countries. You can cancel any time in your Apple Account.</p>
+</div></section>
+<script>
+document.querySelectorAll('.pick button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.pick button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    document.querySelectorAll('.stage img').forEach(function (i) { i.classList.toggle('on', i.id === b.dataset.room); });
+  });
+});
+</script>
+</main>
+<footer class="bottom"><div class="wrap"><span>© 2026 FS Blocks LLC</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="support.html">Support</a></div></footer>
+</body>
+</html>
